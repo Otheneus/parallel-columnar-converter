@@ -1,0 +1,8 @@
+build/
+b/
+*.pcc
+*.parquet
+*.csv
+!bench/results/*.csv
+*.jsonl
+__pycache__/

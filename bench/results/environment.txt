@@ -1,0 +1,5 @@
+cpu: 13th Gen Intel(R) Core(TM) i9-13900H (20 logical CPUs)
+os: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+python 3.12.3, pandas 3.1.1, pyarrow 26.0.1
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+reps per configuration: 3 (median reported)

@@ -1,0 +1,20 @@
+/home/cem/bench/events.csv -> /home/cem/bench/out/encodings.pcc (pcc)
+rows 7000000, 14 columns, 187 chunks, 12 row groups, 20 threads
+input 783.5 MB, output 264.2 MB (33.7% of input)
+wall 0.681 s, 1150.6 MB/s; cpu: parse 4.17 s, encode 5.32 s; write 0.24 s
+column         type             plain      encoded   ratio  encodings (row groups)
+id             int64         56000000      7000092   12.5%  deltax12 
+ts             timestamp     56000000     17667530   31.5%  deltax12 
+user_id        int64         56000000     20885284   37.3%  deltax12 
+session_id     string       119000000    119000060  100.0%  plainx12 
+country        string        21000000      4376002   20.8%  dictx12 
+device         string        50964772      2625496    5.2%  dictx12 
+event_type     string        60476638      2625856    4.3%  dictx12 
+url            string       115126072     23139799   20.1%  dictx12 
+status_code    int64         56000000      1750198    3.1%  dictx12 
+price          float64       56000000      6576930   11.7%  dictx12 
+quantity       int64         56000000      1676324    3.0%  rlex12 
+latency_ms     float64       56000000     56000060  100.0%  plainx12 
+is_premium     int64         56000000       875125    1.6%  dictx12 
+ingest_batch   int64         56000000          816    0.0%  rlex12 
+OK: 7000000 rows x 14 columns match /home/cem/bench/events.csv

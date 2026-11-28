@@ -1,0 +1,21 @@
+tool,input,threads,input_mb,median_s,min_s,max_s,mb_per_s,runs,notes
+pcc -> pcc,csv,1,783.5,3.59,3.553,3.669,218.2,3,wall time reported by pcc (excludes process start)
+pcc -> pcc,csv,2,783.5,1.8,1.771,2.004,435.2,3,wall time reported by pcc (excludes process start)
+pcc -> pcc,csv,4,783.5,1.021,0.98,1.022,767.4,3,wall time reported by pcc (excludes process start)
+pcc -> pcc,csv,8,783.5,0.746,0.683,0.785,1050.4,3,wall time reported by pcc (excludes process start)
+pcc -> pcc,csv,20,783.5,0.689,0.674,0.737,1137.9,3,wall time reported by pcc (excludes process start)
+pcc -> parquet,csv,1,783.5,4.14,4.119,4.155,189.2,3,wall time reported by pcc (excludes process start)
+pcc -> parquet,csv,2,783.5,2.338,2.295,2.406,335.2,3,wall time reported by pcc (excludes process start)
+pcc -> parquet,csv,4,783.5,1.591,1.559,1.751,492.5,3,wall time reported by pcc (excludes process start)
+pcc -> parquet,csv,8,783.5,1.388,1.361,1.425,564.3,3,wall time reported by pcc (excludes process start)
+pcc -> parquet,csv,20,783.5,1.627,1.614,1.631,481.4,3,wall time reported by pcc (excludes process start)
+pyarrow csv -> parquet,csv,1,783.5,7.253,6.802,7.353,108.0,3,read 4.09s + write 3.20s (median run split)
+pyarrow csv -> parquet,csv,2,783.5,4.985,4.942,5.116,157.2,3,read 1.88s + write 3.15s (median run split)
+pyarrow csv -> parquet,csv,4,783.5,4.405,4.109,4.79,177.8,3,read 0.92s + write 3.51s (median run split)
+pyarrow csv -> parquet,csv,8,783.5,3.774,3.745,3.851,207.6,3,read 0.56s + write 3.21s (median run split)
+pyarrow csv -> parquet,csv,20,783.5,4.22,3.658,4.537,185.6,3,read 0.46s + write 3.76s (median run split)
+pandas read_csv -> to_parquet,csv,1,783.5,6.516,6.413,8.435,120.2,3,read 3.08s + write 3.48s
+pcc -> pcc,jsonl,1,277.2,0.983,0.959,1.099,281.9,3,
+pcc -> pcc,jsonl,20,277.2,0.175,0.165,0.175,1586.7,3,
+pyarrow json -> parquet,jsonl,1,277.2,2.035,2.025,2.051,136.2,3,
+pyarrow json -> parquet,jsonl,20,277.2,0.706,0.699,0.713,392.6,3,

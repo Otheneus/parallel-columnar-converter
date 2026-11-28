@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        parquet: [OFF, ON]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        if: matrix.parquet == 'ON'
+        with:
+          python-version: "3.12"
+
+      # The pyarrow wheel ships Arrow/Parquet C++ headers and shared libraries.
+      - name: Install pyarrow
+        if: matrix.parquet == 'ON'
+        run: |
+          python -m pip install pyarrow==26.0.1
+          echo "ARROW_ROOT=$(python -c 'import os, pyarrow; print(os.path.dirname(pyarrow.__file__))')" >> "$GITHUB_ENV"
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DPCC_WITH_PARQUET=${{ matrix.parquet }} -DPCC_ARROW_ROOT="${ARROW_ROOT:-}"
+
+      - name: Build
+        run: cmake --build build -j "$(nproc)"
+
+      - name: Unit tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Smoke test (generate, convert, verify)
+        run: |
+          ./build/pcc gen 200000 -o /tmp/e.csv
+          ./build/pcc convert /tmp/e.csv -o /tmp/e.pcc --chunk-mb 1 --rowgroup-mb 4
+          ./build/pcc verify /tmp/e.csv /tmp/e.pcc
+          ./build/pcc gen 50000 -o /tmp/e.jsonl --jsonl
+          ./build/pcc convert /tmp/e.jsonl -o /tmp/j.pcc
+          ./build/pcc verify /tmp/e.jsonl /tmp/j.pcc
+
+      - name: Smoke test (Parquet)
+        if: matrix.parquet == 'ON'
+        run: |
+          ./build/pcc convert /tmp/e.csv -o /tmp/e.parquet
+          ./build/pcc verify /tmp/e.csv /tmp/e.parquet
+          python -c "import pyarrow.parquet as pq; t = pq.read_table('/tmp/e.parquet'); print(t.schema); assert t.num_rows == 200000"

@@ -1,0 +1,8 @@
+output,input,bytes,mb,pct_of_input,pct_smaller
+raw CSV,csv,783509795,783.5,100.0,0.0
+pcc (pcc),csv,264201974,264.2,33.7,66.3
+pcc (parquet),csv,289496823,289.5,36.9,63.1
+"pyarrow (parquet, snappy)",csv,294255138,294.3,37.6,62.4
+"pandas (parquet, snappy)",csv,286210323,286.2,36.5,63.5
+raw JSON Lines,jsonl,277175483,277.2,100.0,0.0
+pcc (from jsonl),jsonl,39604719,39.6,14.3,85.7
